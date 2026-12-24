@@ -7,6 +7,9 @@ const DemoOtp = require('./models/DemoOtp');
 const crypto = require('crypto');
 
 const app = express();
+const path = require('node:path');
+app.use(express.static(path.join(__dirname, '../client/dist')));
+
 const TIMES = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
 app.use(cors());
 app.use(express.json());
